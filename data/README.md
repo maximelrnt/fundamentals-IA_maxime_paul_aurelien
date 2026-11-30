@@ -1,4 +1,4 @@
-# 📁 Données du Projet (`data/`)
+# Données du Projet (`data/`)
 
 Placez ici les fichiers téléchargés depuis le dossier SharePoint du cours (**non versionnés sur Git** grâce au `.gitignore`) :
 

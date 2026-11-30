@@ -1,4 +1,4 @@
-# 🤝 Guide de Contribution & Règles de Pull Request (`CONTRIBUTING.md`)
+# Guide de Contribution & Règles de Pull Request (`CONTRIBUTING.md`)
 
 Ce document fixe les règles strictes de collaboration Git, de Pull Requests (PR) et d'utilisation d'assistants IA pour **Maxime, Paul et Aurélien** sur le projet **Track 1 — Reconstructing Corrupted Data with Generative Models**.
 
@@ -35,7 +35,7 @@ Chaque membre possède des dossiers réservés. **Ne modifiez jamais les dossier
 
 ## 3. Convention de Nommage des Branches & Commits
 
-### 🌿 Nommage des branches
+### Nommage des branches
 Toujours préfixer par le type d'action suivi de votre prénom :
 - `feat/maxime-<sujet>` (ex: `feat/maxime-common-pipeline`, `feat/maxime-masked-vae`)
 - `feat/paul-<sujet>` (ex: `feat/paul-ambient-gan-pk`, `feat/paul-gan-bloodmnist`)
@@ -43,7 +43,7 @@ Toujours préfixer par le type d'action suivi de votre prénom :
 - `fix/<prenom>-<bug>` (correction d'un bug ciblé)
 - `docs/<prenom>-<section>` (ajout de figures ou rédaction dans `rendu_pdf/`)
 
-### 💬 Messages de commits (Conventional Commits)
+### Messages de commits (Conventional Commits)
 Écrire des messages clairs et atomiques :
 - `feat(part1): implement log-log interpolation and KNN baselines on P(k)`
 - `feat(part2): add AmbientGAN architecture and mask operator for BloodMNIST`
@@ -83,17 +83,17 @@ gh pr create --base main --fill
 
 Toute PR (et toute relecture par un humain ou une IA) doit vérifier ces **5 critères bloquants** :
 
-1. **🚫 Zéro Data Leakage (Éliminatoire)** :
+1. ** Zéro Data Leakage (Éliminatoire)** :
    - Les fichiers `quijote_pk_clean.npz`, `bloodmnist_64.npz` et `bloodmnist_128.npz` **ne sont JAMAIS importés ni lus** dans `src/part1_maxime_baselines_vae/`, `src/part2_paul_gan/` ou `src/part3_aurelien_diffusion/`.
    - Seul `src/common/` a le droit de charger les données `clean` pour exécuter le protocole d'évaluation officiel (Configs A, B, D et erreur *a priori*).
-2. **🔒 Intégrité des Modèles Avals** :
+2. ** Intégrité des Modèles Avals** :
    - MLP Quijote : `500 -> 256 -> 128 -> 5`, ReLU, MSE, `Adam(1e-3)`, batch `64`, `300` epochs, best val epoch, split `1600/200/200` (`seed=42`).
    - CNN BloodMNIST $64\times64$ : 3 blocs `[Conv 3x3 -> ReLU -> MaxPool 2]` (`32, 64, 128`), `Linear(128*8*8 -> 8)`, CrossEntropy, `Adam(1e-3)`, batch `128`, `15` epochs, best val epoch.
-3. **🧩 Conservation des Pixels / Bins Observés** :
+3. ** Conservation des Pixels / Bins Observés** :
    - Toute reconstruction finale vérifie $x_{\text{rec}} = (1 - M) \odot x_{\text{obs}} + M \odot \hat{x}$. Les données observées ne sont jamais écrasées.
-4. **📦 Légèreté du Dépôt Git** :
+4. ** Légèreté du Dépôt Git** :
    - Aucun fichier > 5 Mo, aucun `.npz`, `.npy`, `.pt`, `.pth`, `.ckpt` commité.
    - Seuls le code `.py`, les notebooks propres `.ipynb`, les métriques `.json` (`results/metrics/`) et le rapport/figures (`rendu_pdf/`) sont versionnés.
-5. **🔌 Portabilité Multi-Machines** :
+5. ** Portabilité Multi-Machines** :
    - Aucun chemin absolu (`C:\Users\...` ou `/Users/...`), uniquement `pathlib.Path` relatif à la racine du repo.
    - Code compatible `cuda` / `mps` (Mac Apple Silicon) / `cpu`.

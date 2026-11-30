@@ -37,17 +37,17 @@ jobs:
                   errors.append(f"Fichier trop volumineux ({mb:.1f} MB > 10 MB) : {p}")
 
           if errors:
-              print("❌ ERREURS DÉTECTÉES :")
+              print(" ERREURS DÉTECTÉES :")
               for e in errors:
                   print("  -", e)
               sys.exit(1)
-          print("✅ Aucun dataset .npz ni checkpoint lourd détecté.")
+          print(" Aucun dataset .npz ni checkpoint lourd détecté.")
           EOF
 
       - name: 2. Vérifier la syntaxe Python de tous les modules src/
         run: |
           python -m compileall -q src/
-          echo "✅ Syntaxe Python valide dans src/."
+          echo " Syntaxe Python valide dans src/."
 
       - name: 3. Audit Anti-Data-Leakage dans les modules génératifs (part1, part2, part3)
         run: |
@@ -77,11 +77,11 @@ jobs:
                           violations.append(f"{py_file} référence un fichier CLEAN interdit ({pat}). Utilisez src/common/evaluation.py uniquement !")
 
           if violations:
-              print("🚨 VIOLATION RÈGLE DU SUJET (DATA LEAKAGE POTENTIEL) :")
+              print(" VIOLATION RÈGLE DU SUJET (DATA LEAKAGE POTENTIEL) :")
               for v in violations:
                   print("  -", v)
               sys.exit(1)
-          print("✅ Audit Anti-Data-Leakage réussi sur src/part1, src/part2 et src/part3.")
+          print(" Audit Anti-Data-Leakage réussi sur src/part1, src/part2 et src/part3.")
           EOF
 
       - name: 4. Vérifier l'absence de chemins absolus personnels dans src/
@@ -97,7 +97,7 @@ jobs:
                   bad.append(str(py_file))
 
           if bad:
-              print("❌ Chemins absolus personnels détectés dans :", ", ".join(bad))
+              print(" Chemins absolus personnels détectés dans :", ", ".join(bad))
               sys.exit(1)
-          print("✅ Tous les chemins dans src/ sont relatifs et portables.")
+          print(" Tous les chemins dans src/ sont relatifs et portables.")
           EOF
