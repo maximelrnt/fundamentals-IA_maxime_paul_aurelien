@@ -54,6 +54,7 @@ Le projet est réparti entre **3 développeurs** qui travaillent en parallèle p
    - Ne jamais inclure de chemins absolus locaux (`C:\Users\...`, `/Users/...`, `/home/...`).
 5. **Mode Audit / Code Review IA** : lorsqu'un membre demande à son IA de « relire le GitHub » ou « vérifier une PR », l'agent doit inspecter : (a) l'absence totale de fuite des données clean à l'entraînement ou dans la normalisation, (b) la fidélité exacte des architectures MLP et CNN de l'énoncé, (c) le calcul de l'erreur *a priori* restreint à `mask == True`, et (d) le respect des dossiers de chaque membre.
 6. **Rendu PDF** : tout travail relatif au rapport final ou aux slides va dans `rendu_pdf/` (préférer un fichier `.tex` séparé par partie dans `rendu_pdf/src_rapport/`), avec cible finale `rendu_pdf/Rapport_Track1_Maxime_Paul_Aurelien.pdf`.
+7. **Interdiction stricte des emojis** : n'utilise **aucun emoji quel qu'il soit** (ni dans le code, ni dans les commentaires/docstrings, ni dans les notebooks, ni dans les commits, ni dans les Pull Requests, ni dans la documentation ou tes réponses).
 
 ---
 

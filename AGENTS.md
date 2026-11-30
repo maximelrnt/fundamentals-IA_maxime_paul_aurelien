@@ -23,4 +23,5 @@ Afin d'éviter toute duplication et de garantir que les 3 IA de l'équipe suiven
    - Supporte systématiquement `cuda`, `mps` (Apple Silicon) et `cpu`, et utilise uniquement des chemins relatifs (`pathlib.Path`).
    - Place les figures finales et sections du rapport dans `rendu_pdf/`.
 
-4. **Style rédactionnel** : aucun smiley ni emoji nulle part dans le dépôt (documentation, code, notebooks, commits et PR).
+4. **Interdiction stricte des emojis** :
+   - Ne mets **jamais d'emoji quel qu'il soit** (ni dans le code, ni dans les commentaires/docstrings, ni dans les notebooks, ni dans les messages de commit, ni dans les descriptions de Pull Requests, ni dans la documentation ou les réponses).

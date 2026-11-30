@@ -13,3 +13,4 @@ Règles critiques résumées :
 3. MODÈLES AVALS FIGÉS : Ne jamais altérer l'architecture ou les hyperparamètres du MLP (500->256->128->5, ReLU, Adam 1e-3, bs 64, 300 epochs) ni du CNN (3 blocs Conv3x3+ReLU+MaxPool2 [32,64,128] -> Linear 8, Adam 1e-3, bs 128, 15 epochs).
 4. INPAINTING PROPRE : Conserver strictement les entrées observées lors de la reconstruction (`x_rec = (1 - mask) * x_obs + mask * x_pred`) et calculer l'erreur a priori uniquement sur `mask == True`.
 5. PORTABILITÉ & GIT : Utiliser `pathlib.Path` (jamais de chemin absolu), supporter `cuda`/`mps`/`cpu`, fixer `SEED = 42`, et ne jamais commiter de fichiers `.npz`, `.npy`, `.pt` ou `.pth`.
+6. AUCUN EMOJI : Ne jamais utiliser d'emoji quel qu'il soit (code, commentaires, notebooks, commits, PR, documentation ou réponses).
