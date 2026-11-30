@@ -1,4 +1,4 @@
-# 🗺️ Plan d'Action & Répartition (3 Parties + Soutenance Orale)
+# Plan d'Action & Répartition (3 Parties + Soutenance Orale)
 
 **Projet :** Track 1 — *Reconstructing Corrupted Data with Generative Models*  
 **Cours :** Introduction to Generative AI  
@@ -9,11 +9,11 @@
 
 ## 1. Synthèse des Modalités & Règles Strictes du Sujet
 
-### ⚠️ Règle d'Or (Éliminatoire en cas de non-respect)
+### Règle d'Or (Éliminatoire en cas de non-respect)
 > **Les modèles de reconstruction (baselines ET modèles génératifs VAE, GAN, Diffusion) doivent être entraînés EXCLUSIVEMENT sur les données corrompues.**  
 > Les fichiers `quijote_pk_clean.npz` et `bloodmnist_{64,128}.npz` servent **uniquement à l'évaluation** (configurations de référence A/B/D et calcul d'erreur *a priori*).
 
-### 📊 Les deux jeux de données
+### Les deux jeux de données
 1. **Tabulaire — Cosmologie (`Quijote P(k)`)** :
    - $2\,000$ simulations N-corps, $500$ bins en $k \in [0.0089, 3.15]\,h/\text{Mpc}$, cibles = $5$ paramètres ($\Omega_m, \Omega_b, h, n_s, \sigma_8$).
    - **Corruption** : $350$ à $400$ bins supprimés aléatoirement par spectre ($\approx 75\%$ de `NaN`, seulement $100$–$150$ observés).
@@ -24,7 +24,7 @@
      - Un bloc carré central décalé aléatoirement couvrant une fraction $b \sim \mathcal{U}(0.23, 0.27)$.
      - Des pixels aléatoires hors bloc couvrant une fraction $p \sim \mathcal{U}(0.23, 0.27)$.
 
-### 🧠 Modèles Avals Imposés (Architecture & Hyperparamètres Figés)
+### Modèles Avals Imposés (Architecture & Hyperparamètres Figés)
 Pour que seules les données changent d'une expérience à l'autre, tout le groupe utilise **exactement** les mêmes modèles avals :
 - **MLP sur $P(k)$ (Régression $\to 5$ paramètres)** :
   - Entrée : $\log_{10} P(k)$ standardisé par bin (selon moyenne/écart-type du train clean pour Config A/B/D, ou du train considéré selon protocole unifié), bins manquants mis à `0` après standardisation ; cibles standardisées.
@@ -37,7 +37,7 @@ Pour que seules les données changent d'une expérience à l'autre, tout le grou
   - Entraînement : Loss `CrossEntropy`, `Adam(lr=1e-3)`, `batch_size=128`, `15 epochs`, sélection de la meilleure époque sur `val`.
   - Métriques : **Accuracy** et **Macro-F1**.
 
-### 🧪 Grille Complète d'Expériences (Configs A à E)
+### Grille Complète d'Expériences (Configs A à E)
 | Config | Entraînement Aval (MLP / CNN) | Test Aval (MLP / CNN) | Objectif |
 | :---: | :--- | :--- | :--- |
 | **A** | Clean | Clean | Plafond de performance (*Oracle*) |
@@ -57,7 +57,7 @@ Pour travailler à 3 en Pull Requests **sans conflits Git** et avoir **3 parties
 
 ---
 
-### 👤 PARTIE 1 — Maxime : Socle Aval (A/B/C), Baselines & Modèle VAE
+### PARTIE 1 — Maxime : Socle Aval (A/B/C), Baselines & Modèle VAE
 **Dossiers dédiés :** `src/common/`, `src/part1_maxime_baselines_vae/`, `notebooks/part1_maxime/`  
 **Branche principale de travail :** `feat/maxime-socle-baselines-vae` (découpable en sous-PRs)
 
@@ -76,7 +76,7 @@ Pour travailler à 3 en Pull Requests **sans conflits Git** et avoir **3 parties
 
 ---
 
-### 👤 PARTIE 2 — Paul : Modèles GAN Entraînés sur Données Corrompues
+### PARTIE 2 — Paul : Modèles GAN Entraînés sur Données Corrompues
 **Dossiers dédiés :** `src/part2_paul_gan/`, `notebooks/part2_paul/`  
 **Branche principale de travail :** `feat/paul-gan-reconstruction`
 
@@ -97,7 +97,7 @@ Pour travailler à 3 en Pull Requests **sans conflits Git** et avoir **3 parties
 
 ---
 
-### 👤 PARTIE 3 — Aurélien : Modèles de Diffusion sur Données Corrompues & Synthèse Comparative
+### PARTIE 3 — Aurélien : Modèles de Diffusion sur Données Corrompues & Synthèse Comparative
 **Dossiers dédiés :** `src/part3_aurelien_diffusion/`, `notebooks/part3_aurelien/`  
 **Branche principale de travail :** `feat/aurelien-diffusion-synthese`
 
@@ -148,19 +148,19 @@ Chaque méthode de reconstruction exporte un dictionnaire standardisé (ou appel
 
 Chaque membre dispose d'**exactement un tiers du temps de parole** avec un fil conducteur logique du problème vers la prise de recul critique :
 
-### 🎤 Partie Orale 1 — Maxime (1/3 du temps) : *Problématique, Protocole Aval, Baselines & Approche Probabiliste (VAE)*
+### Partie Orale 1 — Maxime (1/3 du temps) : *Problématique, Protocole Aval, Baselines & Approche Probabiliste (VAE)*
 1. **Introduction & Enjeu** : Pourquoi les modèles classiques s'effondrent sur données incomplètes ($75\%$ manquants en cosmologie Quijote, $50\%$ bloc + bruit sur cellules sanguines BloodMNIST) et contrainte d'apprentissage **sans données propres**.
 2. **Protocole expérimental rigoureux** : Modèles avals figés (MLP & CNN) et **Table de référence A / B / C** (chute brutale entre A et B, limites de C).
 3. **Baselines classiques** : Pourquoi l'interpolation $\log-\log$ est redoutable sur $P(k)$ (spectre physique lisse) alors que `cv2.inpaint` floute le noyau cellulaire sur BloodMNIST.
 4. **Modèle Génératif 1 — Masked VAE** : Formulation de l'ELBO masquée, résultats *a priori* et *a posteriori* (Configs D/E), compromis régularisation latente vs lissage excessif.
 
-### 🎤 Partie Orale 2 — Paul (1/3 du temps) : *Apprentissage Adversarial sans Vérité Terrain Propre (GAN)*
+### Partie Orale 2 — Paul (1/3 du temps) : *Apprentissage Adversarial sans Vérité Terrain Propre (GAN)*
 1. **Le défi théorique du GAN masqué** : Pourquoi un GAN naïf échoue sur données trouées et comment l'architecture **AmbientGAN / MisGAN** contourne l'absence d'images propres en corrompant la sortie du générateur avant le discriminateur.
 2. **Architectures & Stabilité d'entraînement** : Choix techniques sur $P(k)$ (1D) et BloodMNIST (2D), gestion de la cohérence aux bords du masque central.
 3. **Résultats qualitatifs & quantitatifs** : Grilles visuelles (retour de textures cellulaires nettes vs flou du VAE/OpenCV), erreur en fonction de l'échelle $k$, performances D & E.
 4. **Transition critique** : Phénomènes d'instabilité ou d'hallucinations réalistes motivant le passage aux modèles de diffusion.
 
-### 🎤 Partie Orale 3 — Aurélien (1/3 du temps) : *Modèles de Diffusion Masqués, Synthèse Globale & Risques Métier*
+### Partie Orale 3 — Aurélien (1/3 du temps) : *Modèles de Diffusion Masqués, Synthèse Globale & Risques Métier*
 1. **Modèle Génératif 3 — Masked Diffusion & Inpainting guidé** : Entraînement du débruiteur sur support partiel et échantillonnage conditionnel itératif (synchronisation des zones connues à chaque pas $t$, accélération DDIM).
 2. **Benchmark Global A → E (Baselines vs VAE vs GAN vs Diffusion)** :
    - Comparaison *data level* vs *task level* (quand une belle image ou une faible MSE n'améliore pas forcément le classifieur/régresseur et inversement).
