@@ -6,12 +6,12 @@ Ce fichier définit les instructions impératives pour tout agent IA (Gemini, An
 
 ## 1. Règles Scientifiques Inviolables (HARD CONSTRAINTS)
 
-### 🚨 Règle n°1 : INTERDICTION ABSOLUE DE DATA LEAKAGE (Clean Data)
+### Règle n°1 : INTERDICTION ABSOLUE DE DATA LEAKAGE (Clean Data)
 - **Tous les modèles de reconstruction (Baselines, VAE, GAN, Diffusion) ainsi que leurs normaliseurs d'entraînement doivent être entraînés EXCLUSIVEMENT sur les données corrompues** (`quijote_pk_corrupted.npz`, `bloodmnist_64_corrupted_b23-27c.npz`, `bloodmnist_128_corrupted_b23-27c.npz`).
 - Les fichiers `quijote_pk_clean.npz` et `bloodmnist_{64,128}.npz` ne peuvent être chargés **QUE** dans les scripts d'évaluation (`src/common/downstream.py` pour les configs A, B, D et `src/common/evaluation.py` pour le calcul des erreurs *a priori* et grilles visuelles).
 - **Ne jamais** utiliser les données clean pour calculer une loss d'entraînement d'un modèle génératif, sélectionner une époque d'un modèle génératif, ou ajuster un hyperparamètre d'imputation.
 
-### 🔒 Règle n°2 : Modèles Avals Strictement Figés
+### Règle n°2 : Modèles Avals Strictement Figés
 L'énoncé impose que **seules les données changent** entre les configurations A, B, C, D et E. Ne modifiez **jamais** les architectures ni les hyperparamètres suivants :
 
 1. **MLP pour Quijote $P(k)$ (Régression vers 5 paramètres $\Omega_m, \Omega_b, h, n_s, \sigma_8$)** :
@@ -28,7 +28,7 @@ L'énoncé impose que **seules les données changent** entre les configurations 
    - **Optimisation** : Loss `CrossEntropyLoss`, `Adam(lr=1e-3)`, `batch_size=128`, `15 epochs`, retenue du meilleur checkpoint sur la loss/accuracy de `val`.
    - **Métriques** : `Accuracy` et `Macro-F1` sur le split `test`.
 
-### 📐 Règle n°3 : Conservation des Entrées Observées à l'Inférence
+### Règle n°3 : Conservation des Entrées Observées à l'Inférence
 Lorsqu'un modèle reconstruit un échantillon $x_{\text{obs}}$ affecté d'un masque de corruption $M$ (`True` / `1` = manquant, `False` / `0` = observé) :
 - Ne remplacez **que** les valeurs manquantes :
   $$x_{\text{reconstructed}} = (1 - M) \odot x_{\text{obs}} + M \odot \hat{x}$$
@@ -93,3 +93,5 @@ Pour permettre à la synthèse finale (Partie 3) d'agréger automatiquement tout
 - **Compatibilité CPU / CUDA / Apple Silicon (MPS)** : toujours écrire du code agnostique au périphérique (`device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")`) car les 3 membres peuvent travailler sur Windows/Linux GPU ou Mac.
 - **Chemins de fichiers** : utiliser `pathlib.Path` relatif à la racine du dépôt (`PROJECT_ROOT`), jamais de chemins absolus liés à une machine Windows personnelle (`C:\Users\...`).
 - **Stabilité numérique sur $P(k)$** : travailler systématiquement sur $\log_{10} P(k)$ standardisé dans les réseaux de neurones (car $P(k)$ varie de plusieurs ordres de grandeur entre $k=0.0089$ et $k=3.15$), puis appliquer $10^{\hat{y}}$ pour revenir à $P(k)$.
+
+- **Style rédactionnel** : aucun smiley ni emoji dans le dépôt (README, documentation, code, notebooks, commits et PR).

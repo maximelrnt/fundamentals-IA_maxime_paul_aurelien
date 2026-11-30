@@ -1,4 +1,4 @@
-# 🧬🌌 Reconstructing Corrupted Data with Generative Models (Track 1)
+# Reconstructing Corrupted Data with Generative Models (Track 1)
 
 > **Cours :** *Introduction to Generative AI*  
 > **Équipe :** **Maxime**, **Paul** & **Aurélien**  
@@ -6,7 +6,7 @@
 
 ---
 
-## 🎯 Objectif du Projet
+## Objectif du Projet
 
 Dans les applications réelles (capteurs endommagés, mesures manquantes, régions masquées), les modèles prédictifs entraînés sur des données propres échouent brutalement. Ce projet explore la **reconstruction de données fortement corrompues** à l'aide de trois grandes familles de modèles génératifs (**VAE, GAN, Diffusion**) comparées à des baselines classiques, sur deux domaines très différents :
 
@@ -25,7 +25,7 @@ Dans les applications réelles (capteurs endommagés, mesures manquantes, régio
 
 ---
 
-## 👥 Répartition du Travail & de la Soutenance Orale (3 Parties)
+## Répartition du Travail & de la Soutenance Orale (3 Parties)
 
 Nous avons adopté un découpage vertical **par famille de modèles génératifs** reposant sur un socle d'évaluation commun figé, permettant à chacun de maîtriser sa méthode sur les deux modalités (1D Cosmologie + 2D Médical), d'éviter les conflits Git en Pull Request, et de structurer naturellement l'oral en **3 parties d'égale durée** :
 
@@ -35,11 +35,11 @@ Nous avons adopté un découpage vertical **par famille de modèles génératifs
 | **Partie 2** | **Paul** | • **GAN sur données corrompues** (approche *AmbientGAN / MisGAN* avec opérateur de corruption devant le discriminateur)<br>• Architectures 1D ($P(k)$) & 2D PatchGAN/U-Net (BloodMNIST)<br>• Évaluation *a priori* et *a posteriori* (**D/E**) | Défi théorique de l'apprentissage adversarial sans données propres, architectures **GAN masquées**, gain en netteté visuelle vs hallucinations |
 | **Partie 3** | **Aurélien** | • **Modèles de Diffusion sur données corrompues** (*Masked Score Matching / Ambient Diffusion* + inpainting guidé DDIM)<br>• Architectures 1D ($P(k)$) & U-Net 2D (BloodMNIST)<br>• **Synthèse comparative globale** & réponse aux 5 questions clés | Reconstruction itérative par **Diffusion**, benchmark global A→E (VAE vs GAN vs Diffusion), récupérabilité cosmologique et **risques métier** |
 
-👉 Voir le détail complet des tâches et jalons dans [**PLAN_ACTION.md**](./PLAN_ACTION.md).
+ Voir le détail complet des tâches et jalons dans [**PLAN_ACTION.md**](./PLAN_ACTION.md).
 
 ---
 
-## 🗂️ Architecture du Dépôt
+## Architecture du Dépôt
 
 ```text
 fundamentals-IA_maxime_paul_aurelien/
@@ -73,7 +73,7 @@ fundamentals-IA_maxime_paul_aurelien/
 │   ├── reconstructions/               # Fichiers .npz reconstruits (ignorés par Git)
 │   └── checkpoints/                   # Poids .pt des modèles (ignorés par Git)
 │
-└── rendu_pdf/                         # 📄 EMPLACEMENT DÉDIÉ AU RENDU PDF & SLIDES
+└── rendu_pdf/                         #  EMPLACEMENT DÉDIÉ AU RENDU PDF & SLIDES
     ├── README.md                      # Instructions de compilation et conventions des figures
     ├── Rapport_Track1_Maxime_Paul_Aurelien.pdf   # <-- Livrable PDF final déposé ici
     ├── Slides_Soutenance_Maxime_Paul_Aurelien.pdf
@@ -83,7 +83,7 @@ fundamentals-IA_maxime_paul_aurelien/
 
 ---
 
-## ⚙️ Installation & Démarrage Rapide
+## Installation & Démarrage Rapide
 
 ```bash
 # 1. Cloner le dépôt
@@ -105,9 +105,9 @@ Ensuite, téléchargez les fichiers `.npz` depuis le SharePoint du cours et plac
 
 ---
 
-## 🔀 Workflow Collaboratif à 3 (Pull Requests & Multi-IA)
+## Workflow Collaboratif à 3 (Pull Requests & Multi-IA)
 
-> 🤖 **Onboarding pour Paul, Aurélien et vos IA respectives (Claude, Cursor, Copilot, Gemini, Codex)** :  
+> **Onboarding pour Paul, Aurélien et vos IA respectives (Claude, Cursor, Copilot, Gemini, Codex)** :  
 > Demandez simplement à votre IA : *« Lis `AGENTS.md`, `GEMINI.md`, `PLAN_ACTION.md` et `CONTRIBUTING.md` et résume ma partie ainsi que les règles à respecter »*. Tous les fichiers de configuration multi-agents (`GEMINI.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`) sont synchronisés pour empêcher toute erreur méthodologique ou conflit Git.
 
 Nous travaillons **exclusivement via branches dédiées + Pull Requests** vers `main` (**zéro push direct sur `main`**) — voir toutes les règles dans [**CONTRIBUTING.md**](./CONTRIBUTING.md) :
@@ -139,7 +139,7 @@ Nous travaillons **exclusivement via branches dédiées + Pull Requests** vers `
 
 ---
 
-## 📏 Rappel du Protocole d'Évaluation Standardisé
+## Rappel du Protocole d'Évaluation Standardisé
 
 Chaque méthode est évaluée selon deux axes complémentaires :
 - **Évaluation *a priori* (Data level)** : erreur calculée **uniquement sur les entrées manquantes** ($\text{MSE}/\text{MAE}$ sur $\log_{10} P(k)$ en fonction de $k$ ; erreur pixel + grilles comparatives `clean / corrupted / reconstructed` sur BloodMNIST).
@@ -149,7 +149,7 @@ $$\text{Fraction récupérée} = \frac{\text{score}_D - \text{score}_B}{\text{sc
 
 ---
 
-## 📄 Rendu Final
+## Rendu Final
 
 - **Rapport PDF final** : [`rendu_pdf/Rapport_Track1_Maxime_Paul_Aurelien.pdf`](./rendu_pdf/)
 - **Support de soutenance (3 parties)** : [`rendu_pdf/Slides_Soutenance_Maxime_Paul_Aurelien.pdf`](./rendu_pdf/)

@@ -1,4 +1,4 @@
-# 🎤 Script & Guide de Présentation Orale — Partie 1 (Maxime)
+# Script & Guide de Présentation Orale — Partie 1 (Maxime)
 
 **Rôle :** Introduction, Socle Aval (Configs A/B/C), Baselines d'imputation & **Masked VAE (1D & 2D)**  
 **Support :** [`notebooks/part1_maxime/part1_presentation_maxime.ipynb`](../../notebooks/part1_maxime/part1_presentation_maxime.ipynb)  
@@ -6,7 +6,7 @@
 
 ---
 
-## 🧭 Plan chronologique à suivre en montrant le notebook
+## Plan chronologique à suivre en montrant le notebook
 
 ### 1. Accroche & Problématique (~45 s) — *Cellules 1 à 2 du notebook*
 > **Ce que tu montres à l'écran :** Les graphiques côte à côte d'un spectre $P(k)$ clean vs corrompu ($\approx 75\%$ de `NaN`) et d'une cellule sanguine `BloodMNIST` clean vs corrompue ($\approx 50\%$ masqués : bloc central + bruit).
@@ -61,7 +61,7 @@
 
 ---
 
-## 💡 Questions probables du jury sur ta partie (et réponses courtes)
+## Questions probables du jury sur ta partie (et réponses courtes)
 - **Pourquoi standardiser $\log_{10} P(k)$ plutôt que $P(k)$ brut ?**  
   Parce que $P(k)$ s'étend sur plusieurs ordres de grandeur entre $k=0.0089$ et $k=3.15\,h/\text{Mpc}$ ; en espace linéaire, la MSE serait dominée à 99 % par les grands $P(k)$ (petits $k$) et ignorerait les petites échelles.
 - **Pourquoi ajouter un `extra_drop_prob` dans le Masked VAE ?**  
