@@ -353,11 +353,12 @@ def train_image_gan(
         history["g_obs"].append(ep_obs / max(1, n_batches))
         history["g_ss"].append(ep_ss / max(1, n_batches))
 
-        if verbose and (epoch == 1 or epoch % 5 == 0 or epoch == cfg.epochs):
+        if verbose:
             print(
                 f"[ImageGAN] Epoch {epoch:03d}/{cfg.epochs:03d} | "
                 f"D: {history['d_loss'][-1]:.4f} | G: {history['g_loss'][-1]:.4f} | "
-                f"obs_L1: {history['g_obs'][-1]:.4f} | ss_L1: {history['g_ss'][-1]:.4f}"
+                f"obs_L1: {history['g_obs'][-1]:.4f} | ss_L1: {history['g_ss'][-1]:.4f}",
+                flush=True,
             )
 
     return generator, discriminator, history
