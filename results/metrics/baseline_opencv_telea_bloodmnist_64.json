@@ -1,0 +1,30 @@
+{
+  "method": "baseline_opencv_telea",
+  "author": "Maxime",
+  "dataset": "bloodmnist_64",
+  "a_priori": {
+    "mse_missing": 0.017665963619947433,
+    "mae_missing": 0.06919239461421967,
+    "psnr_missing_db": 17.528626682539382
+  },
+  "a_posteriori": {
+    "score_D": {
+      "accuracy": 0.6571178018123356,
+      "macro_f1": 0.6120610906214552,
+      "best_epoch": 14
+    },
+    "score_E": {
+      "accuracy": 0.8962291727565039,
+      "macro_f1": 0.8850346423975556,
+      "best_epoch": 14
+    },
+    "recovery_D": {
+      "accuracy": 0.6623603351955307,
+      "macro_f1": 0.6307315855905448
+    },
+    "recovery_E": {
+      "accuracy": 0.9479748603351955,
+      "macro_f1": 0.9411188512839095
+    }
+  }
+}
