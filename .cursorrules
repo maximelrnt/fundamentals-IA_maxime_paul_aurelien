@@ -1,0 +1,15 @@
+# Cursor Rules — Track 1: Reconstructing Corrupted Data with Generative Models
+# Équipe : Maxime (Partie 1), Paul (Partie 2), Aurélien (Partie 3)
+
+Avant toute suggestion ou édition de code dans ce dépôt, consulte obligatoirement :
+- `AGENTS.md`
+- `GEMINI.md`
+- `PLAN_ACTION.md`
+- `CONTRIBUTING.md`
+
+Règles critiques résumées :
+1. ZÉRO DATA LEAKAGE : Ne jamais charger ni utiliser `quijote_pk_clean.npz`, `bloodmnist_64.npz` ou `bloodmnist_128.npz` dans les modules d'entraînement (`src/part1_...`, `src/part2_...`, `src/part3_...`). Seul `src/common/` peut les lire pour l'évaluation A/B/D et les métriques a priori.
+2. ISOLATION PAR COÉQUIPIER : Travailler uniquement dans le dossier correspondant au membre assisté (`part1_maxime_baselines_vae`, `part2_paul_gan`, ou `part3_aurelien_diffusion`). Ne jamais push sur `main` directement ; toujours créer une branche `feat/<prenom>-...` et passer par une Pull Request.
+3. MODÈLES AVALS FIGÉS : Ne jamais altérer l'architecture ou les hyperparamètres du MLP (500->256->128->5, ReLU, Adam 1e-3, bs 64, 300 epochs) ni du CNN (3 blocs Conv3x3+ReLU+MaxPool2 [32,64,128] -> Linear 8, Adam 1e-3, bs 128, 15 epochs).
+4. INPAINTING PROPRE : Conserver strictement les entrées observées lors de la reconstruction (`x_rec = (1 - mask) * x_obs + mask * x_pred`) et calculer l'erreur a priori uniquement sur `mask == True`.
+5. PORTABILITÉ & GIT : Utiliser `pathlib.Path` (jamais de chemin absolu), supporter `cuda`/`mps`/`cpu`, fixer `SEED = 42`, et ne jamais commiter de fichiers `.npz`, `.npy`, `.pt` ou `.pth`.

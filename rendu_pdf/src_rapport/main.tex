@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=2.2cm]{geometry}
+
+\title{\textbf{Track 1 : Reconstruction de Données Corrompues par Modèles Génératifs}\\
+\large Introduction to Generative AI — Cosmologie ($P(k)$) \& Imagerie Médicale (BloodMNIST)}
+\author{Maxime Laurent \and Paul \and Aurélien}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Résumé exécutif du projet : reconstruction de spectres de puissance cosmologiques Quijote ($\approx 75\%$ de valeurs manquantes) et d'images microscopiques BloodMNIST ($\approx 50\%$ de pixels masqués) à l'aide de modèles génératifs (VAE, GAN, Diffusion) entraînés exclusivement sur données corrompues, comparés à des baselines classiques selon une évaluation \textit{a priori} (niveau données) et \textit{a posteriori} (tâches aval MLP et CNN).
+\end{document}
+% Structure prévue pour les 3 parties :
+% Section 1 (Maxime) : Protocole expérimental, Table de référence (A, B, C), Baselines & Modèle VAE
+% Section 2 (Paul) : Reconstruction générative par GAN entraîné sur données corrompues
+% Section 3 (Aurélien) : Reconstruction par Modèle de Diffusion, Synthèse comparative (D, E) & Discussion des 5 questions clés

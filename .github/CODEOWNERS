@@ -1,0 +1,15 @@
+# Attribution des dossiers par responsable pour revue automatique sur GitHub
+# (Ajuster les identifiants GitHub de Paul et Aurélien dès qu'ils rejoignent le repo)
+
+# Gouvernance globale & Socle commun
+/README.md                          @maximelrnt
+/PLAN_ACTION.md                     @maximelrnt
+/CONTRIBUTING.md                    @maximelrnt
+/GEMINI.md                          @maximelrnt
+/AGENTS.md                          @maximelrnt
+/src/common/                        @maximelrnt
+
+# Partie 1 — Maxime (Baselines & VAE)
+/src/part1_maxime_baselines_vae/    @maximelrnt
+/notebooks/part1_maxime/            @maximelrnt
+/rendu_pdf/figures/part1_baselines_vae/ @maximelrnt

@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project specific: large datasets & model checkpoints
+data/*.npz
+data/*.npy
+results/reconstructions/*.npz
+results/checkpoints/*.pt
+results/checkpoints/*.pth
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+.DS_Store
+Thumbs.db
+
