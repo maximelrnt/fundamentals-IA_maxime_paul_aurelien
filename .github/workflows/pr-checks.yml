@@ -1,0 +1,103 @@
+name: PR Quality & Anti-Leakage Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-pr-standards:
+    name: Audit Structure, Poids Fichiers & Anti-Data-Leakage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 1. Bloquer les fichiers lourds ou binaires interdits (.npz, .pt, >10MB)
+        run: |
+          python - << 'EOF'
+          import pathlib, sys
+
+          forbidden_exts = {".npz", ".npy", ".pt", ".pth", ".ckpt", ".h5"}
+          max_bytes = 10 * 1024 * 1024  # 10 MB (sauf PDF final dans rendu_pdf/)
+          errors = []
+
+          for p in pathlib.Path(".").rglob("*"):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix.lower() in forbidden_exts:
+                  errors.append(f"Fichier interdit versionné : {p} (extension {p.suffix})")
+              elif p.stat().st_size > max_bytes and "rendu_pdf" not in p.parts:
+                  mb = p.stat().st_size / (1024 * 1024)
+                  errors.append(f"Fichier trop volumineux ({mb:.1f} MB > 10 MB) : {p}")
+
+          if errors:
+              print("❌ ERREURS DÉTECTÉES :")
+              for e in errors:
+                  print("  -", e)
+              sys.exit(1)
+          print("✅ Aucun dataset .npz ni checkpoint lourd détecté.")
+          EOF
+
+      - name: 2. Vérifier la syntaxe Python de tous les modules src/
+        run: |
+          python -m compileall -q src/
+          echo "✅ Syntaxe Python valide dans src/."
+
+      - name: 3. Audit Anti-Data-Leakage dans les modules génératifs (part1, part2, part3)
+        run: |
+          python - << 'EOF'
+          import pathlib, re, sys
+
+          # Les fichiers clean ne doivent JAMAIS être chargés directement dans les modules d'entraînement
+          clean_patterns = [
+              r"quijote_pk_clean\.npz",
+              r"bloodmnist_64\.npz",
+              r"bloodmnist_128\.npz",
+          ]
+          restricted_dirs = [
+              pathlib.Path("src/part1_maxime_baselines_vae"),
+              pathlib.Path("src/part2_paul_gan"),
+              pathlib.Path("src/part3_aurelien_diffusion"),
+          ]
+
+          violations = []
+          for d in restricted_dirs:
+              if not d.exists():
+                  continue
+              for py_file in d.rglob("*.py"):
+                  text = py_file.read_text(encoding="utf-8", errors="ignore")
+                  for pat in clean_patterns:
+                      if re.search(pat, text):
+                          violations.append(f"{py_file} référence un fichier CLEAN interdit ({pat}). Utilisez src/common/evaluation.py uniquement !")
+
+          if violations:
+              print("🚨 VIOLATION RÈGLE DU SUJET (DATA LEAKAGE POTENTIEL) :")
+              for v in violations:
+                  print("  -", v)
+              sys.exit(1)
+          print("✅ Audit Anti-Data-Leakage réussi sur src/part1, src/part2 et src/part3.")
+          EOF
+
+      - name: 4. Vérifier l'absence de chemins absolus personnels dans src/
+        run: |
+          python - << 'EOF'
+          import pathlib, re, sys
+
+          abs_path_re = re.compile(r"(C:\\\\Users\\\\|c:/Users/|/Users/[a-zA-Z0-9_-]+/|/home/[a-zA-Z0-9_-]+/)")
+          bad = []
+          for py_file in pathlib.Path("src").rglob("*.py"):
+              text = py_file.read_text(encoding="utf-8", errors="ignore")
+              if abs_path_re.search(text):
+                  bad.append(str(py_file))
+
+          if bad:
+              print("❌ Chemins absolus personnels détectés dans :", ", ".join(bad))
+              sys.exit(1)
+          print("✅ Tous les chemins dans src/ sont relatifs et portables.")
+          EOF
