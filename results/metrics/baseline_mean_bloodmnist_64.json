@@ -1,0 +1,30 @@
+{
+  "method": "baseline_mean",
+  "author": "Maxime",
+  "dataset": "bloodmnist_64",
+  "a_priori": {
+    "mse_missing": 0.05361489951610565,
+    "mae_missing": 0.17198899388313293,
+    "psnr_missing_db": 12.70714503620033
+  },
+  "a_posteriori": {
+    "score_D": {
+      "accuracy": 0.4390529085062847,
+      "macro_f1": 0.24217308084031275,
+      "best_epoch": 14
+    },
+    "score_E": {
+      "accuracy": 0.8488745980707395,
+      "macro_f1": 0.8301113186450876,
+      "best_epoch": 13
+    },
+    "recovery_D": {
+      "accuracy": 0.4018854748603352,
+      "macro_f1": 0.21014678086595298
+    },
+    "recovery_E": {
+      "accuracy": 0.8914106145251396,
+      "macro_f1": 0.8786677450452262
+    }
+  }
+}
