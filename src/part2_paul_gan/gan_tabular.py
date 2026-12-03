@@ -229,7 +229,6 @@ def train_tabular_gan(
             x_real = x_real.to(dev)
             m_real = m_real.to(dev)
             bsz = x_real.shape[0]
-            obs_real = 1.0 - m_real
 
             # --- Mise à jour du Discriminateur (Hinge Loss + opérateur AmbientGAN) ---
             for _ in range(cfg.n_critic):

@@ -69,7 +69,10 @@ Les bins observés de $P(k)$ et les pixels observés `uint8` de BloodMNIST sont 
 
 - « En **1D sur Quijote $P(k)$** (75 % de bins manquants, entraîné uniquement sur les 1 600 spectres du train, `seed=42`), je normalise $\log_{10} P(k)$ par bin uniquement sur les valeurs observées du train.
 - Le générateur est un **ResMLP conditionnel** et le discriminateur utilise la **Spectral Normalization** avec une **Hinge Loss**. Pour stabiliser l'apprentissage, je combine la perte adversariale avec une perte L1 sur les bins observés, une **L1 auto-supervisée** (en cachant temporairement 15 % de bins observés supplémentaires) et une légère régularisation TV2.
-- Sur 200 epochs, l'entraînement converge proprement (`obs_L1` et `ss_L1` sous `0.035`), et à l'inférence on conserve exactement les bins observés : les courbes reconstruites suivent fidèlement l'allure physique de $P(k)$ sur toute la plage en $k$. »
+- Sur 200 epochs, l'entraînement converge proprement (`obs_L1` passe de `0.6089` à `0.0327`, `ss_L1` à `0.0339`), et à l'inférence on conserve exactement les bins observés.
+- **Résultats officiels (split `seed=42` aligné sur `src/common/`, zéro data leakage)** :
+  - *A priori* (bins manquants) : `RMSE = 0.0207`, `MAE = 0.0087` (meilleur que le Masked VAE 1D à `0.0210` / `0.0100`).
+  - *A posteriori* : **Config D** `R² = 0.4586` (**77,5 %** de recovery, meilleur que toutes les baselines et le VAE à `76,7 %`), **Config E** `R² = 0.4796` (**78,9 %** de recovery), avec $\sigma_8$ récupéré à **99,3 %** (`R² = 0.992`) et $\Omega_m$ à `R² = 0.763`. »
 
 ---
 
@@ -78,7 +81,10 @@ Les bins observés de $P(k)$ et les pixels observés `uint8` de BloodMNIST sont 
 
 - « En **2D sur BloodMNIST $64\times64$** (50 % de pixels manquants dont un bloc central de ~25 % qui masque souvent le noyau de la cellule), j'ai conçu un **générateur U-Net 2D** couplé à un **discriminateur PatchGAN** avec Spectral Normalization.
 - Deux choix techniques importants : des blocs `Upsample + Conv2d` au décodeur pour éviter les artefacts en damier, et un entraînement en précision mixte (AMP CUDA) sur les 11 959 images corrompues du train (40 epochs).
-- Le modèle reconstruit ensuite les 3 splits (`train`, `val`, `test`) pour les évaluations aval D et E en préservant au bit près les pixels observés. Visuellement, sur la grille de test, le GAN comble le bruit et le bloc central avec des contours cellulaires cohérents et des textures nettement plus franches qu'OpenCV ou le VAE. »
+- Le modèle reconstruit ensuite les 3 splits (`train`, `val`, `test`) pour les évaluations aval D et E en préservant au bit près les pixels observés. Visuellement, sur la grille `Clean / Corrupted / AmbientGAN`, le GAN comble le bruit et le bloc central avec des contours cellulaires cohérents et des textures nettement plus franches qu'OpenCV ou le VAE.
+- **Résultats officiels BloodMNIST 64×64** :
+  - *A priori* (pixels masqués) : `PSNR = 17.24 dB`, `MAE = 0.0702` (un peu plus bas en pixel-wise que le VAE à `18.79 dB`, classique pour un GAN qui évite le lissage L2).
+  - *A posteriori* : **Config D** `Accuracy = 49.61 %` (`Macro-F1 = 43.89 %`, `47,0 %` recovery), mais en **Config E** (CNN ré-entraîné sur reconstructions), l'AmbientGAN monte à **`Accuracy = 88.66 %` (`Macro-F1 = 87.28 %`, `93,6 %` de recovery)** — il bat nettement le Masked VAE (`86.20 %`) et la Config C (`83.75 %`, +4,9 pts), prouvant que la netteté des textures compte plus que le PSNR pixel pour le classifieur ! »
 
 ---
 

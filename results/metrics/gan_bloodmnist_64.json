@@ -1,0 +1,30 @@
+{
+  "method": "gan",
+  "author": "Paul",
+  "dataset": "bloodmnist_64",
+  "a_priori": {
+    "mse_missing": 0.018888168036937714,
+    "mae_missing": 0.07017508149147034,
+    "psnr_missing_db": 17.238101622492053
+  },
+  "a_posteriori": {
+    "score_D": {
+      "accuracy": 0.49605378544285295,
+      "macro_f1": 0.438935610496668,
+      "best_epoch": 13
+    },
+    "score_E": {
+      "accuracy": 0.8865828705057001,
+      "macro_f1": 0.872837148940092,
+      "best_epoch": 13
+    },
+    "recovery_D": {
+      "accuracy": 0.46997206703910616,
+      "macro_f1": 0.4338775532194554
+    },
+    "recovery_E": {
+      "accuracy": 0.9364525139664804,
+      "macro_f1": 0.9272495712091858
+    }
+  }
+}
