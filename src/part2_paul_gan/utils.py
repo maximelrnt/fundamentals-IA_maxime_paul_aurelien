@@ -58,7 +58,7 @@ def get_quijote_split_indices(
     """
     if n_train + n_val >= n_samples:
         raise ValueError("n_train + n_val doit être strictement inférieur à n_samples.")
-    rng = np.random.RandomState(seed)
+    rng = np.random.default_rng(seed)
     perm = rng.permutation(n_samples)
     train_idx = perm[:n_train]
     val_idx = perm[n_train : n_train + n_val]

@@ -387,9 +387,11 @@ def build_report() -> None:
         Paragraph(
             "<b>Lecture Quijote P(k) :</b> sans reconstruction (Config B), le MLP clean s'effondre à R2 = -0.6965. "
             "La <b>Diffusion 1D (Aurélien)</b> obtient les meilleurs résultats à tous les niveaux : RMSE = 0.0111, "
-            "R2_D = 0.6216 (88.4% de recovery) et R2_E = 0.6368 (89.4% de recovery). Le <b>Masked VAE 1D (Maxime)</b> "
-            "surpasse toutes les baselines en RMSE (0.0210) et en Config D (R2_D = 0.4472, 76.7% de recovery), tandis "
-            "que l'interpolation linéaire log-log reste très compétitive en Config E (87.5% de recovery).",
+            "R2_D = 0.6216 (88.4% de recovery) et R2_E = 0.6368 (89.4% de recovery). L'<b>AmbientGAN 1D (Paul)</b> "
+            "se place juste derrière parmi les modèles génératifs en dépassant le <b>Masked VAE 1D (Maxime)</b> à la "
+            "fois a priori (RMSE = 0.0207 vs 0.0210, MAE = 0.0087 vs 0.0100) et a posteriori (R2_D = 0.4586 / 77.5% "
+            "de recovery, R2_E = 0.4796 / 78.9% de recovery, avec s8 récupéré à 99.3%), tandis que l'interpolation "
+            "linéaire log-log reste très compétitive en Config E (87.5% de recovery).",
             styles["Body"],
         )
     )
@@ -436,11 +438,13 @@ def build_report() -> None:
     story.append(
         Paragraph(
             "<b>Lecture BloodMNIST 64x64 :</b> le CNN clean s'effondre de 93.98% (A) à 10.26% (B) sur images corrompues. "
-            "Le <b>Masked VAE 2D</b> obtient le meilleur PSNR a priori (18.79 dB vs 17.53 dB pour OpenCV Telea), mais "
-            "OpenCV Telea conserve un avantage en Config D (65.71% vs 53.96%) et Config E (89.62% vs 86.20%) car le "
-            "léger flou gaussien du VAE pénalise les filtres haute fréquence du CNN. Les courbes et grilles qualitatives "
-            "de l'AmbientGAN 2D (Paul) sont présentées en Section 4 ; l'export JSON officiel D/E de Paul et de la "
-            "Diffusion 2D BloodMNIST (Aurélien) s'intégreront directement via ce même script.",
+            "Le <b>Masked VAE 2D (Maxime)</b> obtient le meilleur PSNR a priori (18.79 dB vs 17.53 dB pour OpenCV Telea "
+            "et 17.24 dB pour AmbientGAN 2D), mais le résultat s'inverse en tâche aval selon la configuration : en "
+            "Config D (CNN clean figé), OpenCV Telea garde l'avantage (65.71% vs 53.96% VAE et 49.61% GAN) ; en "
+            "revanche, en <b>Config E</b> (CNN ré-entraîné sur reconstructions), l'<b>AmbientGAN 2D (Paul)</b> atteint "
+            "<b>88.66% d'accuracy (Macro-F1 = 87.28%, 93.6% de recovery)</b>, surpassant le Masked VAE (86.20%) et la "
+            "Config C (+4.9 pts) grâce à des textures cellulaires plus nettes. L'export JSON de la Diffusion 2D "
+            "BloodMNIST (Aurélien) s'intégrera directement via ce même script.",
             styles["Body"],
         )
     )
@@ -465,31 +469,38 @@ def build_report() -> None:
     )
     add_figure(
         story,
-        FIGURES_DIR / "part2_gan" / "gan_pk_examples.png",
-        "Figure 3 (Partie 2 — Paul) : Exemples de spectres Quijote P(k) reconstruits par AmbientGAN 1D (points noirs = bins observés, courbe = reconstruction).",
+        FIGURES_DIR / "part2_gan" / "gan_pk_mae_vs_k.png",
+        "Figure 3 (Partie 2 — Paul) : Erreur a priori MAE sur log10 P(k) en fonction du nombre d'onde k pour l'AmbientGAN 1D (RMSE = 0.0207, MAE = 0.0087 sur bins manquants).",
         styles,
-        max_height_cm=5.8,
+        max_height_cm=6.2,
+    )
+    add_figure(
+        story,
+        FIGURES_DIR / "part2_gan" / "gan_pk_examples.png",
+        "Figure 4 (Partie 2 — Paul) : Exemples de spectres Quijote P(k) reconstruits par AmbientGAN 1D (gris = clean éval, bleu = reconstruction, points noirs = bins observés).",
+        styles,
+        max_height_cm=5.5,
     )
 
     story.append(PageBreak())
     add_figure(
         story,
         FIGURES_DIR / "part1_baselines_vae" / "bloodmnist_grid_baseline_opencv_telea.png",
-        "Figure 4 (Partie 1 — Maxime) : Grille BloodMNIST Clean / Corrupted / OpenCV Telea. Les pixels isolés sont bien comblés, mais le noyau central est flouté/effacé.",
+        "Figure 5 (Partie 1 — Maxime) : Grille BloodMNIST Clean / Corrupted / OpenCV Telea. Les pixels isolés sont bien comblés, mais le noyau central est flouté/effacé.",
         styles,
         max_height_cm=6.5,
     )
     add_figure(
         story,
         FIGURES_DIR / "part1_baselines_vae" / "bloodmnist_grid_masked_vae.png",
-        "Figure 5 (Partie 1 — Maxime) : Grille BloodMNIST Clean / Corrupted / Masked Conv2D VAE. La morphologie globale est mieux préservée (PSNR 18.79 dB), mais avec un léger lissage.",
+        "Figure 6 (Partie 1 — Maxime) : Grille BloodMNIST Clean / Corrupted / Masked Conv2D VAE. La morphologie globale est mieux préservée (PSNR 18.79 dB), mais avec un léger lissage.",
         styles,
         max_height_cm=6.5,
     )
     add_figure(
         story,
-        FIGURES_DIR / "part2_gan" / "gan_bloodmnist_examples.png",
-        "Figure 6 (Partie 2 — Paul) : Grille qualitative BloodMNIST Corrupted / Mask / AmbientGAN 2D (U-Net + PatchGAN) — restitution de textures cellulaires plus nettes.",
+        FIGURES_DIR / "part2_gan" / "bloodmnist_grid_gan.png",
+        "Figure 7 (Partie 2 — Paul) : Grille comparative BloodMNIST Clean / Corrupted / AmbientGAN 2D (U-Net + PatchGAN) — textures cellulaires nettes permettant 88.66% d'accuracy en Config E (93.6% de recovery).",
         styles,
         max_height_cm=6.5,
     )
@@ -502,20 +513,22 @@ def build_report() -> None:
         (
             "Q1. Quelle méthode performe le mieux au niveau données (a priori) et au niveau tâche (a posteriori) ? Les deux niveaux concordent-ils ?",
             "Sur <b>Quijote P(k)</b>, la <b>Diffusion 1D</b> domine nettement les deux niveaux (RMSE = 0.0111, R2_D = 0.6216, "
-            "R2_E = 0.6368, ~89% de recovery). Cependant, <b>les deux niveaux ne concordent pas toujours</b> : sur BloodMNIST, "
-            "le Masked VAE 2D obtient un meilleur PSNR a priori (18.79 dB) qu'OpenCV Telea (17.53 dB), mais un score aval "
-            "Config D plus bas (53.96% vs 65.71%) parce que le flou gaussien du VAE perturbe les filtres haute fréquence du "
-            "CNN entraîné sur images propres. De même sur P(k), l'interpolation linéaire a une MAE plus basse que le VAE "
-            "(0.0042 vs 0.0100) mais un R2_D bien inférieur (0.1607 vs 0.4472) à cause des artefacts d'extrapolation aux bords en k.",
+            "R2_E = 0.6368, ~89% de recovery), suivie de l'<b>AmbientGAN 1D</b> (RMSE = 0.0207, R2_D = 0.4586, R2_E = 0.4796) "
+            "et du <b>Masked VAE 1D</b> (RMSE = 0.0210, R2_D = 0.4472). Cependant, <b>les deux niveaux ne concordent pas toujours</b> : "
+            "sur BloodMNIST, le Masked VAE 2D obtient un meilleur PSNR a priori (18.79 dB) qu'OpenCV Telea (17.53 dB) et "
+            "l'AmbientGAN 2D (17.24 dB), mais en <b>Config E</b> l'AmbientGAN 2D bat le VAE (88.66% vs 86.20% d'accuracy) "
+            "car ses textures nettes sont plus discriminantes pour le CNN que le flou gaussien du VAE (qui pénalise aussi le "
+            "VAE en Config D : 53.96% vs 65.71% pour OpenCV). De même sur P(k), l'interpolation linéaire a une MAE plus basse "
+            "que le VAE/GAN (0.0042 vs 0.0087-0.0100) mais un R2_D bien inférieur (0.1607 vs 0.45-0.46) à cause des artefacts d'extrapolation aux bords en k.",
         ),
         (
             "Q2. Les modèles génératifs battent-ils les baselines simples ? Sur quel type de données ?",
-            "<b>Oui sur Quijote P(k)</b> : en Config D, le Masked VAE (76.7%) et surtout la Diffusion (88.4%) surclassent "
-            "largement toutes les baselines (Mean 1.7%, Interpolation linéaire 57.5%, KNN 75.7%) ; en Config E, la Diffusion "
-            "(89.4%) bat même l'interpolation linéaire log-log (87.5%). Sur <b>BloodMNIST</b>, les baselines locales (Mean, "
-            "OpenCV Telea) ne possèdent aucun prior sémantique pour reconstruire un noyau cellulaire entièrement masqué par "
+            "<b>Oui sur Quijote P(k)</b> : en Config D, le Masked VAE (76.7%), l'AmbientGAN (77.5%) et surtout la Diffusion "
+            "(88.4%) surclassent largement toutes les baselines (Mean 1.7%, Interpolation linéaire 57.5%, KNN 75.7%) ; en Config E, "
+            "la Diffusion (89.4%) bat même l'interpolation linéaire log-log (87.5%). Sur <b>BloodMNIST</b>, les baselines locales "
+            "(Mean, OpenCV Telea) ne possèdent aucun prior sémantique pour reconstruire un noyau cellulaire entièrement masqué par "
             "le bloc central de 25%, contrairement aux modèles génératifs (VAE, AmbientGAN, Diffusion) qui apprennent la "
-            "distribution globale des cellules sanguines.",
+            "distribution globale des cellules sanguines (l'AmbientGAN atteignant 88.66% en Config E, soit 93.6% de recovery).",
         ),
         (
             "Q3. La reconstruction est-elle plus utile pour le tabulaire ou pour les images ? Pourquoi ?",
